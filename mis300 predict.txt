@@ -1,0 +1,73 @@
+Machine learning experiments: Prediction of user willingness to pay
+
+Overall goal: Predict whether users will purchase membership services. 
+Experiment 1: Data cleaning and feature extraction
+1. Experimental objectives
+Data integration and cleaning: Integrate five types of multi-source data: basic user information, collected information, learning history, behavior logs, and order information. Solve problems such as data redundancy, missing, and abnormal data to ensure data quality. 
+Feature engineering: Extract valid features according to categories such as registration features, learning behavior features, and access behavior features, and derive key composite features. 
+Generate dataset: Finally, generate a model training dataset with complete fields and standardized formats, and strictly match the target data format. 
+2. Inputs
+Basic user information: 'user_id.xlsx'
+User Collection Information: 'user_collect_info.xlsx'
+User learning history: 'user_history.xlsx'
+User behavior log: 'user_logs.xlsx'
+User order information: 'user_orders.xlsx'
+3. Feature Engineering
+Depending on the experimental objectives, features can be divided into the following main categories:
+A. User registration characteristics (examples)
+registration_days: Number of days registered
+registration_method: How to register
+has_invitor: Invitee (0/1)
+is_mobile_user: Whether mobile users (0/1)
+source_channel: Source channel
+B. Learning behavioral characteristics (examples)
+learning_days: Study days
+learning_sessions: Number of learning sessions
+total_duration: Total study duration
+Learning_modal: Learning mode
+avg_score: Average score
+max_score: Highest score
+word_accuracy: Word accuracy
+sentence_accuracy: Sentence accuracy
+overall_accuracy: Comprehensive accuracy
+C. Characteristics of access behavior (examples)
+total_visits: Total visits
+active_days: Active days
+visit_frequency: Frequency of visits (times/day)
+unique_pages: Different number of pages visited
+pages_per_visit: Pages per visit
+primary_device: Major device types
+is_multi_device: Multi-device users (0/1)
+4. Final Output: Model Training Dataset (Output)
+The target data format is
+```
+user_id,
+is_paid,
+registration_days,
+source_channel_encoded,
+has_invitor,
+is_mobile_user,
+has_phone,
+has_email,
+contact_methods_count,
+learning_sessions,
+learning_days,
+avg_sessions_per_day,
+total_duration,
+avg_session_duration,
+avg_score,
+max_score,
+score_std,
+word_accuracy,
+sentence_accuracy,
+total_practices,
+course_completion_rate,
+immersive_ratio,
+total_visits,
+active_days,
+visit_frequency,
+unique_pages,
+unique_events,
+is_multi_device,
+primary_device_encoded,
+```
